@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Chess Board</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 70px);
+            grid-template-rows: repeat(8, 70px);
+            border: 4px solid #333;
+        }
+
+        .square {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .light {
+            background-color: #f0d9b5;
+        }
+
+        .dark {
+            background-color: #b58863;
+        }
+
+        .selected {
+            outline: 4px solid yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="board" id="board"></div>
+
+<script>
+    const board = document.getElementById("board");
+
+    const pieces = {
+        r: "♜",
+        n: "♞",
+        b: "♝",
+        q: "♛",
+        k: "♚",
+        p: "♟",
+        R: "♖",
+        N: "♘",
+        B: "♗",
+        Q: "♕",
+        K: "♔",
+        P: "♙"
+    };
+
+    const initialPosition = [
+        "rnbqkbnr",
+        "pppppppp",
+        "........",
+        "........",
+        "........",
+        "........",
+        "PPPPPPPP",
+        "RNBQKBNR"
+    ];
+
+    let selectedSquare = null;
+
+    function createBoard() {
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+
+                const square = document.createElement("div");
+                square.classList.add("square");
+
+                const isLight = (row + col) % 2 === 0;
+                square.classList.add(isLight ? "light" : "dark");
+
+                const pieceChar = initialPosition[row][col];
+                if (pieceChar !== ".") {
+                    square.textContent = pieces[pieceChar];
+                }
+
+                square.addEventListener("click", function () {
+                    handleClick(square);
+                });
+
+                board.appendChild(square);
+            }
+        }
+    }
+
+    function handleClick(square) {
+        if (selectedSquare) {
+            square.textContent = selectedSquare.textContent;
+            selectedSquare.textContent = "";
+            selectedSquare.classList.remove("selected");
+            selectedSquare = null;
+        } else {
+            if (square.textContent !== "") {
+                selectedSquare = square;
+                square.classList.add("selected");
+            }
+        }
+    }
+
+    createBoard();
+</script>
+
+</body>
+</html>
